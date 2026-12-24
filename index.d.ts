@@ -21,12 +21,12 @@ export declare function releaseAll(): Promise<void>;
  * @returns The number of pools.
  */
 export declare function getPoolCount(): number;
-declare const _default: {
+declare const defaultExports: {
     connect: typeof connect;
+    DEBUG_NAMESPACE: string;
     driver: string;
     getPoolCount: typeof getPoolCount;
     releaseAll: typeof releaseAll;
-    DEBUG_NAMESPACE: string;
 };
-export default _default;
+export default defaultExports;
 export * as mssql from 'mssql';

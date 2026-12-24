@@ -2,6 +2,26 @@
   "name": "@cityssm/mssql-multi-pool",
   "version": "6.0.0",
   "description": "A simple way to manage connections to multiple SQL Server databases using the Node.js Tedious driver.",
+  "license": "MIT",
+  "repository": "github:cityssm/mssql-multi-pool",
+  "author": "The Corporation of the City of Sault Ste. Marie",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./debug": "./debug.config.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=\".dev.env\" --test test/test.js",
+    "test": "node --env-file=\".dev.env\" --test test/test.js"
+  },
+  "files": [
+    "debug.*",
+    "index.*"
+  ],
   "keywords": [
     "mssql",
     "node-mssql",
@@ -9,33 +29,6 @@
     "connection-pool",
     "sql-server"
   ],
-  "homepage": "https://github.com/cityssm/mssql-multi-pool#readme",
-  "bugs": {
-    "url": "https://github.com/cityssm/mssql-multi-pool/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cityssm/mssql-multi-pool.git"
-  },
-  "license": "MIT",
-  "author": "The Corporation of the City of Sault Ste. Marie",
-  "sideEffects": true,
-  "type": "module",
-  "exports": {
-    ".": "./index.js",
-    "./debug": "./debug.config.js"
-  },
-  "files": [
-    "debug.*",
-    "index.*"
-  ],
-  "scripts": {
-    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file=\".dev.env\" --test test/test.js",
-    "test": "node --env-file=\".dev.env\" --test test/test.js"
-  },
-  "overrides": {
-    "@azure/msal-node": "7.1.0"
-  },
   "dependencies": {
     "@cityssm/has-package": "^1.0.1",
     "@types/mssql": "^12.3.2",
@@ -46,8 +39,5 @@
     "@types/node": "^26.6.12",
     "eslint-config-cityssm": "^63.1.0",
     "prettier-config-cityssm": "^3.0.1"
-  },
-  "engines": {
-    "node": ">=20.0.0"
   }
 }

@@ -6,12 +6,12 @@ import type { mssql } from '../index.js'
  */
 
 export const config: mssql.config = {
+  database: 'master',
   server: 'localhost',
+
+  password: 'dbatools.I0',
   user: 'sa',
 
-  // eslint-disable-next-line sonarjs/no-hardcoded-passwords
-  password: 'dbatools.I0',
-  database: 'master',
   options: {
     encrypt: false
   }

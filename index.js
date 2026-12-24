@@ -1,4 +1,4 @@
-/* eslint-disable unicorn/no-top-level-side-effects */
+import process from 'node:process';
 import { debuglog } from 'node:util';
 import hasPackage from '@cityssm/has-package';
 import exitHook from 'exit-hook';
@@ -37,7 +37,6 @@ export async function connect(config) {
         POOLS.set(poolKey, pool);
         if (!isExitHookInitialized) {
             initializeExitHook();
-            // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
             isExitHookInitialized = true;
         }
     }
@@ -48,7 +47,7 @@ export async function connect(config) {
  * Release all open connection pools.
  */
 export async function releaseAll() {
-    debug(`Releasing ${POOLS.size.toString()} pools.`);
+    debug(`Releasing ${String(POOLS.size)} pools.`);
     for (const poolKey of POOLS.keys()) {
         debug(`Releasing pool: ${poolKey}`);
         try {
@@ -87,11 +86,13 @@ function initializeExitHook() {
 /*
  * Exports
  */
-export default {
+const defaultExports = {
     connect,
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    DEBUG_NAMESPACE,
     driver,
     getPoolCount,
-    releaseAll,
-    DEBUG_NAMESPACE
+    releaseAll
 };
+export default defaultExports;
 export * as mssql from 'mssql';

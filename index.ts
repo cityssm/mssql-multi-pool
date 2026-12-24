@@ -1,5 +1,4 @@
-/* eslint-disable unicorn/no-top-level-side-effects */
-
+import process from 'node:process'
 import { debuglog } from 'node:util'
 
 import hasPackage from '@cityssm/has-package'
@@ -7,6 +6,7 @@ import exitHook from 'exit-hook'
 import type mssqlTypes from 'mssql'
 
 import { DEBUG_NAMESPACE } from './debug.config.js'
+
 const debug = debuglog(`${DEBUG_NAMESPACE}:index`)
 
 const hasSqlPackage = await hasPackage('msnodesqlv8')
@@ -63,7 +63,6 @@ export async function connect(
     if (!isExitHookInitialized) {
       initializeExitHook()
 
-      // eslint-disable-next-line unicorn/no-top-level-assignment-in-function
       isExitHookInitialized = true
     }
   }
@@ -76,7 +75,7 @@ export async function connect(
  * Release all open connection pools.
  */
 export async function releaseAll(): Promise<void> {
-  debug(`Releasing ${POOLS.size.toString()} pools.`)
+  debug(`Releasing ${String(POOLS.size)} pools.`)
 
   for (const poolKey of POOLS.keys()) {
     debug(`Releasing pool: ${poolKey}`)
@@ -124,13 +123,15 @@ function initializeExitHook(): void {
  * Exports
  */
 
-export default {
+const defaultExports = {
   connect,
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  DEBUG_NAMESPACE,
   driver,
   getPoolCount,
-  releaseAll,
-
-  DEBUG_NAMESPACE
+  releaseAll
 }
+
+export default defaultExports
 
 export * as mssql from 'mssql'
