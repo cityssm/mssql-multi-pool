@@ -37,15 +37,15 @@
     "@azure/msal-node": "7.1.0"
   },
   "dependencies": {
-    "@cityssm/has-package": "^1.0.0",
-    "@types/mssql": "^12.3.0",
+    "@cityssm/has-package": "^1.0.1",
+    "@types/mssql": "^12.3.2",
     "exit-hook": "^5.1.0",
-    "mssql": "^12.7.13"
+    "mssql": "^12.8.9"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "eslint-config-cityssm": "^58.2.0",
-    "prettier-config-cityssm": "^2.2.0"
+    "@types/node": "^26.6.12",
+    "eslint-config-cityssm": "^63.1.0",
+    "prettier-config-cityssm": "^3.0.1"
   },
   "engines": {
     "node": ">=20.0.0"
